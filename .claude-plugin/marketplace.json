@@ -7,9 +7,9 @@
   "description": "ValueBee plugins for AI agents: valuation checks backed by ValueBee.",
   "plugins": [
     {
-      "name": "valuebee-opm",
-      "source": "./valuebee-opm",
-      "description": "Check a 409A's OPM allocation or Backsolve against ValueBee's own computation."
+      "name": "valuebee",
+      "source": "./valuebee",
+      "description": "ValueBee's valuation checks for AI agents, starting with the 409A OPM check."
     }
   ]
 }

@@ -4,13 +4,13 @@ Plugins that connect AI agents to ValueBee.
 
 | Plugin | What it does |
 |---|---|
-| [valuebee-opm](valuebee-opm/) | Check a 409A's OPM allocation or Backsolve against ValueBee's own computation. |
+| [valuebee](valuebee/) | ValueBee's valuation checks, starting with the 409A OPM check (allocation and Backsolve). |
 
 ## Install in Claude Code
 
 ```
 /plugin marketplace add geaux-stella-ai/valuebee-plugins
-/plugin install valuebee-opm@valuebee
+/plugin install valuebee@valuebee
 ```
 
 Each plugin carries its own README and LICENSE.

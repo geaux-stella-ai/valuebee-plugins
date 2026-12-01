@@ -1,8 +1,8 @@
 {
-  "name": "valuebee-opm",
-  "displayName": "ValueBee OPM Check",
-  "version": "0.1.0",
-  "description": "Check a 409A's Option Pricing Method (OPM) allocation or Backsolve: ValueBee recomputes the breakpoints, allocation and value per share from your inputs and the agent compares them with your numbers, earliest difference first.",
+  "name": "valuebee",
+  "displayName": "ValueBee",
+  "version": "0.2.0",
+  "description": "ValueBee's valuation checks for AI agents. Recompute a 409A's OPM allocation or Backsolve from its inputs and compare ValueBee's full working with your numbers, earliest difference first.",
   "author": {
     "name": "ValueBee Technologies LLC",
     "email": "support@valuebee.ai",
@@ -11,10 +11,10 @@
   "homepage": "https://www.valuebee.ai",
   "repository": "https://github.com/geaux-stella-ai/valuebee-plugins",
   "keywords": [
+    "valuation",
     "409a",
     "opm",
     "backsolve",
-    "valuation",
     "cap-table"
   ],
   "privacyPolicyUrl": "https://www.valuebee.ai/privacy-policy"

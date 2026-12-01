@@ -4,12 +4,12 @@ Draft answers for Claude's directory submission forms (#4937). Submit both from 
 
 ## Plugin form
 
-The plugin form takes its name and description from `valuebee-opm/.claude-plugin/plugin.json` and the README. It has no separate listing fields.
+The plugin form takes its name and description from `valuebee/.claude-plugin/plugin.json` and the README. It has no separate listing fields.
 
 | Field | Answer |
 |---|---|
 | Repository | `geaux-stella-ai/valuebee-plugins` |
-| Plugin path | `valuebee-opm` |
+| Plugin path | `valuebee` |
 | Branch or tag | `main` |
 | Reads or stores personal data? | Yes, through the connector. To sign in, ValueBee keeps the user's name, verified email and sign-in provider ID. For each call, it keeps a usage record: account, email domain, tool, time, outcome, and the names (not values) of missing inputs. It does not store tool inputs or results. |
 | Sends data to services other than declared connectors? | No. The plugin runs no code. Data goes only to the declared ValueBee MCP server. |
@@ -25,14 +25,14 @@ The plugin form takes its name and description from `valuebee-opm/.claude-plugin
 |---|---|
 | URL | `https://api.valuebee.ai/api/v1/mcp` |
 | Users connect to different URLs | No |
-| Server name (≤100) | ValueBee OPM Check |
-| One-liner (≤200) | Recompute a 409A's OPM allocation or Backsolve from its inputs and see the full working: breakpoints, allocation per class and value per share. |
+| Server name (≤100) | ValueBee |
+| One-liner (≤200) | Check valuation work with ValueBee: recompute a 409A's OPM allocation or Backsolve from its inputs and see the full working. |
 | Categories (1–5) | Finance |
-| Documentation URL | https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee-opm |
+| Documentation URL | https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee |
 | Privacy policy URL | https://www.valuebee.ai/privacy-policy |
 | Support contact | support@valuebee.ai |
-| Icon | `valuebee-opm/.claude-plugin/icon.png` (1024 × 1024) |
-| URL slug (permanent) | `valuebee-opm-check` |
+| Icon | `valuebee/.claude-plugin/icon.png` (1024 × 1024) |
+| URL slug (permanent) | `valuebee` |
 | Company | ValueBee Technologies LLC, https://www.valuebee.ai, primary contact: support@valuebee.ai |
 | Authentication | OAuth 2.0 with dynamic client registration. Users sign in with Google, Microsoft or email. No Anthropic-held client ID needed. |
 | Setup needed | A free ValueBee account, created on first sign-in. No workspace or paid plan is needed. |
@@ -45,7 +45,7 @@ The plugin form takes its name and description from `valuebee-opm/.claude-plugin
 
 ### Description (≤2,000)
 
-ValueBee OPM Check lets your AI assistant check a 409A's Option Pricing Method (OPM) work.
+ValueBee lets your AI assistant check valuation work. Each check recomputes one part of a valuation from your inputs and returns the full working. The first check covers a 409A's Option Pricing Method (OPM).
 
 Give it the 409A's inputs: the equity value or the recent funding round, term, volatility, risk-free rate and the cap table. ValueBee recomputes the OPM and returns the full working: the breakpoints, the option value of each tranche, the allocation to each class and the value per share before DLOM.
 
