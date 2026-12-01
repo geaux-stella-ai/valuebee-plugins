@@ -1,0 +1,15 @@
+{
+  "name": "valuebee",
+  "owner": {
+    "name": "ValueBee Technologies LLC",
+    "email": "support@valuebee.ai"
+  },
+  "description": "ValueBee plugins for AI agents: valuation checks backed by ValueBee.",
+  "plugins": [
+    {
+      "name": "valuebee-opm",
+      "source": "./valuebee-opm",
+      "description": "Check a 409A's OPM allocation or Backsolve against ValueBee's own computation."
+    }
+  ]
+}
