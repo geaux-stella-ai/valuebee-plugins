@@ -1,0 +1,66 @@
+# Directory listing answers
+
+Draft answers for Claude's directory submission forms (#4937). Submit both from the same claude.ai organization at claude.ai/directory/manage.
+
+## Plugin form
+
+The plugin form takes its name and description from `valuebee-opm/.claude-plugin/plugin.json` and the README. It has no separate listing fields.
+
+| Field | Answer |
+|---|---|
+| Repository | `geaux-stella-ai/valuebee-plugins` |
+| Plugin path | `valuebee-opm` |
+| Branch or tag | `main` |
+| Reads or stores personal data? | Yes, through the connector. To sign in, ValueBee keeps the user's name, verified email and sign-in provider ID. For each call, it keeps a usage record: account, email domain, tool, time, outcome, and the names (not values) of missing inputs. It does not store tool inputs or results. |
+| Sends data to services other than declared connectors? | No. The plugin runs no code. Data goes only to the declared ValueBee MCP server. |
+| How long data is kept | Call records: 2 years. Account data: while the account exists. Error logs, which may contain inputs when a call fails on ValueBee's side: up to 1 year. See https://www.valuebee.ai/privacy-policy §2.4. |
+| Intended for people under 18? | No. It is for valuation professionals (Terms §2.1). |
+| Contact email | support@valuebee.ai |
+| New-version delivery | GitHub push webhook |
+| Auto-publish | Off for now (review each release) |
+
+## Connector form
+
+| Field | Answer |
+|---|---|
+| URL | `https://api.valuebee.ai/api/v1/mcp` |
+| Users connect to different URLs | No |
+| Server name (≤100) | ValueBee OPM Check |
+| One-liner (≤200) | Recompute a 409A's OPM allocation or Backsolve from its inputs and see the full working: breakpoints, allocation per class and value per share. |
+| Categories (1–5) | Finance; Data & Analytics, or the closest values the form offers |
+| Documentation URL | https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee-opm |
+| Privacy policy URL | https://www.valuebee.ai/privacy-policy |
+| Support contact | support@valuebee.ai |
+| Icon | `valuebee-opm/.claude-plugin/icon.png` (1024 × 1024) |
+| URL slug (permanent) | `valuebee-opm-check` |
+| Company | ValueBee Technologies LLC, https://www.valuebee.ai, primary contact: to decide |
+| Authentication | OAuth 2.0 with dynamic client registration. Users sign in with Google, Microsoft or email. No Anthropic-held client ID needed. |
+| Setup needed | A free ValueBee account, created on first sign-in. No workspace or paid plan is needed. |
+| Reads or writes data | Read-only calculation. The tools read no workspace data and write nothing apart from the usage record. |
+| API ownership | Our own API |
+| Personal health data | No |
+| Sponsored content | No |
+| Test & launch | Every tool run with MCP Inspector and as a claude.ai custom connector (still to do) |
+| Test account | Give it to the reviewer on request, never in the portal |
+
+### Description (≤2,000)
+
+ValueBee OPM Check lets your AI assistant check a 409A's Option Pricing Method (OPM) work.
+
+Give it the 409A's inputs: the equity value or the recent funding round, term, volatility, risk-free rate and the cap table. ValueBee recomputes the OPM and returns the full working: the breakpoints, the option value of each tranche, the allocation to each class and the value per share before DLOM.
+
+Two tools:
+- **opm_allocation**: the OPM allocation at a stated equity value.
+- **opm_backsolve**: the equity value at which a recent round's securities are worth what was paid for them, and the OPM working at that value.
+
+Your assistant compares that working with your numbers, so you see where your model differs and why.
+
+The tools compute only from the inputs given. They do not judge your assumptions or sign off a valuation. Dividend yield is fixed at 0%, and amounts stay in the cap table's currency. Cap tables with SAFEs or convertible notes are refused, because a Monte Carlo simulation suits them and an OPM does not.
+
+ValueBee keeps a usage record of each call but does not store the values you send or the results.
+
+### Example prompts
+
+1. "Check the OPM allocation in this 409A report."
+2. "Here's our cap table and the 409A's assumptions: $40M equity value, 3-year term, 55% volatility, 4.1% risk-free rate. Do the breakpoints and value per share match?"
+3. "Our 409A backsolved to the Series B price of $2.15. Check the backsolve and tell me where the equity value differs."
