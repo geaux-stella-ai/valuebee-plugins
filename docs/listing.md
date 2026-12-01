@@ -33,7 +33,7 @@ The plugin form takes its name and description from `valuebee-opm/.claude-plugin
 | Support contact | support@valuebee.ai |
 | Icon | `valuebee-opm/.claude-plugin/icon.png` (1024 × 1024) |
 | URL slug (permanent) | `valuebee-opm-check` |
-| Company | ValueBee Technologies LLC, https://www.valuebee.ai, primary contact: to decide |
+| Company | ValueBee Technologies LLC, https://www.valuebee.ai, primary contact: support@valuebee.ai |
 | Authentication | OAuth 2.0 with dynamic client registration. Users sign in with Google, Microsoft or email. No Anthropic-held client ID needed. |
 | Setup needed | A free ValueBee account, created on first sign-in. No workspace or paid plan is needed. |
 | Reads or writes data | Read-only calculation. The tools read no workspace data and write nothing apart from the usage record. |
