@@ -27,7 +27,7 @@ The plugin form takes its name and description from `valuebee-opm/.claude-plugin
 | Users connect to different URLs | No |
 | Server name (≤100) | ValueBee OPM Check |
 | One-liner (≤200) | Recompute a 409A's OPM allocation or Backsolve from its inputs and see the full working: breakpoints, allocation per class and value per share. |
-| Categories (1–5) | Finance; Data & Analytics, or the closest values the form offers |
+| Categories (1–5) | Finance |
 | Documentation URL | https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee-opm |
 | Privacy policy URL | https://www.valuebee.ai/privacy-policy |
 | Support contact | support@valuebee.ai |
