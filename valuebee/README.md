@@ -26,7 +26,14 @@ Give your agent the 409A's inputs: the equity value or the recent round, term, v
    ```
    /plugin install valuebee --marketplace geaux-stella-ai/valuebee-plugins
    ```
-2. When the agent first calls a ValueBee tool, sign in with Google, Microsoft or your email. If you don't have a ValueBee account yet, signing in creates one.
+
+   In Codex:
+
+   ```
+   codex plugin marketplace add geaux-stella-ai/valuebee-plugins
+   codex plugin add valuebee@valuebee
+   ```
+2. Sign in when your agent asks (in Codex you can also run `codex mcp login valuebee`) with Google, Microsoft or your email. If you don't have a ValueBee account yet, signing in creates one.
 3. Share your valuation or its inputs and ask for a check.
 
 ## Example prompts

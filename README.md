@@ -13,4 +13,13 @@ Plugins that connect AI agents to ValueBee.
 /plugin install valuebee@valuebee
 ```
 
+## Install in Codex
+
+```
+codex plugin marketplace add geaux-stella-ai/valuebee-plugins
+codex plugin add valuebee@valuebee
+```
+
+Claude Code reads `.claude-plugin/` manifests and Codex reads `.agents/plugins/marketplace.json` and `.codex-plugin/plugin.json`. Both share each plugin's `.mcp.json` and `skills/`.
+
 Each plugin carries its own README and LICENSE.

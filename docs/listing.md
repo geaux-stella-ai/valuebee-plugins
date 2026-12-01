@@ -64,3 +64,22 @@ ValueBee keeps a usage record of each call but does not store the values you sen
 1. "Check the OPM allocation in this 409A report."
 2. "Here's our cap table and the 409A's assumptions: $40M equity value, 3-year term, 55% volatility, 4.1% risk-free rate. Do the breakpoints and value per share match?"
 3. "Our 409A backsolved to the Series B price of $2.15. Check the backsolve and tell me where the equity value differs."
+
+## Codex (OpenAI plugin directory)
+
+OpenAI lists plugins in one directory shared by ChatGPT and Codex. Submit at https://platform.openai.com/plugins ("Upload new or existing plugin") as an organization owner or a member with Apps Management Write, after identity verification. The upload is a ZIP of `valuebee/`. Listing fields come from `valuebee/.codex-plugin/plugin.json` (`interface`); the answers below fill the portal's other fields. Once approved, we choose when it goes live.
+
+| Field | Answer |
+|---|---|
+| Plugin ZIP | `valuebee/` (`.codex-plugin/plugin.json`, `.mcp.json`, `skills/`, icon) |
+| Display name / short description | ValueBee / Check a 409A's OPM |
+| Category | Finance |
+| Capabilities | Read |
+| MCP server | `https://api.valuebee.ai/api/v1/mcp`, remote HTTPS, one server, no custom headers |
+| Authentication | OAuth with dynamic client registration (verified with `codex mcp login valuebee`) |
+| Domain verification | Serve the portal's challenge at `https://api.valuebee.ai/.well-known/openai-apps-challenge` (still to do) |
+| Website / support / privacy / terms | https://www.valuebee.ai · support@valuebee.ai · https://www.valuebee.ai/privacy-policy · https://www.valuebee.ai/terms-of-service |
+| Default prompts | The three in `interface.defaultPrompt` |
+| Reviewer credentials | Not needed: sign-up is automatic on first sign-in. If asked, give the backup account in the dashboard only. |
+| Test cases | 5 positive (the example prompts above, plus a Backsolve and a refusal-then-retry) and 3 negative (a SAFE cap table, a DCF question, a request to sign off the valuation) — still to write |
+| Demo video URL | Still to record |

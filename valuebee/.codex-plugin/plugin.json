@@ -1,0 +1,45 @@
+{
+  "name": "valuebee",
+  "version": "0.2.0",
+  "description": "ValueBee's valuation checks for AI agents. Recompute a 409A's OPM allocation or Backsolve from its inputs and compare ValueBee's full working with your numbers, earliest difference first.",
+  "author": {
+    "name": "ValueBee Technologies LLC",
+    "email": "support@valuebee.ai",
+    "url": "https://www.valuebee.ai"
+  },
+  "homepage": "https://www.valuebee.ai",
+  "repository": "https://github.com/geaux-stella-ai/valuebee-plugins",
+  "license": "Proprietary",
+  "keywords": [
+    "business-valuation",
+    "valuation",
+    "409a",
+    "opm",
+    "backsolve",
+    "cap-table"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "ValueBee",
+    "shortDescription": "Check a 409A's OPM",
+    "longDescription": "Check business valuation work with ValueBee. Each check recomputes one part of a valuation from your inputs and returns the full working; your agent compares it with your numbers and reports the earliest difference first. The first check covers a 409A's Option Pricing Method: opm_allocation recomputes the allocation at a stated equity value, and opm_backsolve solves the equity value from a recent funding round. ValueBee does not judge your assumptions or sign off a valuation.",
+    "developerName": "ValueBee Technologies LLC",
+    "category": "Finance",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://www.valuebee.ai",
+    "supportURL": "mailto:support@valuebee.ai",
+    "privacyPolicyURL": "https://www.valuebee.ai/privacy-policy",
+    "termsOfServiceURL": "https://www.valuebee.ai/terms-of-service",
+    "defaultPrompt": [
+      "Check the OPM allocation in this 409A report.",
+      "Do the breakpoints and value per share in this 409A match?",
+      "Check this 409A's Backsolve to the latest round price."
+    ],
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png",
+    "screenshots": []
+  }
+}
