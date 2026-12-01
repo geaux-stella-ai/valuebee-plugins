@@ -18,5 +18,8 @@
     "backsolve",
     "cap-table"
   ],
-  "privacyPolicyUrl": "https://www.valuebee.ai/privacy-policy"
+  "privacyPolicyUrl": "https://www.valuebee.ai/privacy-policy",
+  "supportUrl": "mailto:support@valuebee.ai",
+  "documentationUrl": "https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee",
+  "termsOfServiceUrl": "https://www.valuebee.ai/terms-of-service"
 }
