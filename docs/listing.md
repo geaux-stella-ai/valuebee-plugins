@@ -27,7 +27,7 @@ The plugin form takes its name and description from `valuebee/.claude-plugin/plu
 | Users connect to different URLs | No |
 | Server name (≤100) | ValueBee |
 | One-liner (≤200) | Check business valuation work with ValueBee: recompute a 409A's OPM allocation or Backsolve from its inputs and see the full working. |
-| Categories (1–5) | Finance |
+| Categories (1–5) | Financial Services |
 | Documentation URL | https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee |
 | Privacy policy URL | https://www.valuebee.ai/privacy-policy |
 | Support contact | support@valuebee.ai |
