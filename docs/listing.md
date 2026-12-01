@@ -41,7 +41,7 @@ The plugin form takes its name and description from `valuebee/.claude-plugin/plu
 | Personal health data | No |
 | Sponsored content | No |
 | Test & launch | Every tool run with MCP Inspector and as a claude.ai custom connector (still to do) |
-| Test account | Give it to the reviewer on request, never in the portal |
+| Test account | Not needed. Sign in with any Google, Microsoft or email account; a ValueBee account is created on first sign-in. The tools use no stored data; try the example prompts in the README. A backup account is kept ready for a reviewer who asks, never entered in the portal. |
 
 ### Description (≤2,000)
 
