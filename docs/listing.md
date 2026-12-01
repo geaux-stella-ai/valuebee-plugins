@@ -26,7 +26,7 @@ The plugin form takes its name and description from `valuebee/.claude-plugin/plu
 | URL | `https://api.valuebee.ai/api/v1/mcp` |
 | Users connect to different URLs | No |
 | Server name (≤100) | ValueBee |
-| One-liner (≤200) | Check valuation work with ValueBee: recompute a 409A's OPM allocation or Backsolve from its inputs and see the full working. |
+| One-liner (≤200) | Check business valuation work with ValueBee: recompute a 409A's OPM allocation or Backsolve from its inputs and see the full working. |
 | Categories (1–5) | Finance |
 | Documentation URL | https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee |
 | Privacy policy URL | https://www.valuebee.ai/privacy-policy |
@@ -45,7 +45,7 @@ The plugin form takes its name and description from `valuebee/.claude-plugin/plu
 
 ### Description (≤2,000)
 
-ValueBee lets your AI assistant check valuation work. Each check recomputes one part of a valuation from your inputs and returns the full working. The first check covers a 409A's Option Pricing Method (OPM).
+ValueBee lets your AI assistant check business valuation work. Each check recomputes one part of a valuation from your inputs and returns the full working. The first check covers a 409A's Option Pricing Method (OPM).
 
 Give it the 409A's inputs: the equity value or the recent funding round, term, volatility, risk-free rate and the cap table. ValueBee recomputes the OPM and returns the full working: the breakpoints, the option value of each tranche, the allocation to each class and the value per share before DLOM.
 
