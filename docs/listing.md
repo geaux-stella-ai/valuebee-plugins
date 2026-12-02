@@ -78,8 +78,8 @@ OpenAI lists plugins in one directory shared by ChatGPT and Codex. Submit at htt
 | MCP server | `https://api.valuebee.ai/api/v1/mcp`, remote HTTPS, one server, no custom headers |
 | Authentication | OAuth with dynamic client registration (verified with `codex mcp login valuebee`) |
 | Domain verification | Serve the portal's challenge at `https://api.valuebee.ai/.well-known/openai-apps-challenge` (still to do) |
-| Website / support / privacy / terms | https://www.valuebee.ai · support@valuebee.ai · https://www.valuebee.ai/privacy-policy · https://www.valuebee.ai/terms-of-service |
+| Website / support / privacy / terms | https://www.valuebee.ai · https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee (the portal needs an HTTPS support URL; the README names support@valuebee.ai) · https://www.valuebee.ai/privacy-policy · https://www.valuebee.ai/terms-of-service |
 | Default prompts | The three in `interface.defaultPrompt` |
 | Reviewer credentials | Not needed: sign-up is automatic on first sign-in. If asked, give the backup account in the dashboard only. |
-| Test cases | 5 positive (the example prompts above, plus a Backsolve and a refusal-then-retry) and 3 negative (a SAFE cap table, a DCF question, a request to sign off the valuation) — still to write |
-| Demo video URL | Still to record |
+| Test cases | In the manifest at `extensions["com.openai"].review.test_cases`, which the portal imports read-only: 5 positive cases, each run against production, and 3 negative (a SAFE cap table, a DCF request, a request to sign off the 409A) |
+| Demo video URL | Still to record (finance-agent#4995): an Unlisted YouTube link in `review.demo_recording_url` |

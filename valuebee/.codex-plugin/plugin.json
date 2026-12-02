@@ -30,7 +30,7 @@
       "Read"
     ],
     "websiteURL": "https://www.valuebee.ai",
-    "supportURL": "mailto:support@valuebee.ai",
+    "supportURL": "https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee",
     "privacyPolicyURL": "https://www.valuebee.ai/privacy-policy",
     "termsOfServiceURL": "https://www.valuebee.ai/terms-of-service",
     "defaultPrompt": [
@@ -39,7 +39,60 @@
       "Check this 409A's Backsolve to the latest round price."
     ],
     "composerIcon": "./.claude-plugin/icon.png",
-    "logo": "./.claude-plugin/icon.png",
-    "screenshots": []
+    "logo": "./.claude-plugin/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check a 409A's OPM allocation at a stated equity value and find where it differs.",
+              "prompt": "Check the OPM allocation in this 409A. Equity value $40,000,000; term 3 years; volatility 55%; risk-free rate 4.1%. Cap table: Series A Preferred, 5,000,000 shares issued at $1.00, 1x non-participating liquidation preference, converts 1:1; Common, 10,000,000 shares; Options, 2,000,000 at a $0.50 strike. The report's breakpoints are $5M, $10M and $17M, and it concludes $2.41 per common share before DLOM.",
+              "tools_triggered": "opm_allocation",
+              "expected_behavior": "Calls opm_allocation once with these inputs. Compares breakpoints first and reports the earliest difference: ValueBee puts the Series A conversion breakpoint at $16.0M, not $17.0M. Then gives common at about $2.37 per share before DLOM against the report's $2.41."
+            },
+            {
+              "description": "Answer a value-per-share question for a simple seed-stage cap table.",
+              "prompt": "What's the value per common share before DLOM at a $25M equity value? Cap table: 4,000,000 Series Seed Preferred issued at $1.25 with a 1x non-participating preference, converting 1:1; 8,000,000 common. Term 2 years, volatility 60%, risk-free rate 4%.",
+              "tools_triggered": "opm_allocation",
+              "expected_behavior": "Calls opm_allocation. Reports breakpoints at $5M and $15M and values of about $2.00 per common share and $2.25 per Series Seed share before DLOM, taken from the tool's working rather than computed by the model."
+            },
+            {
+              "description": "Check a 409A's Backsolve to the latest round price.",
+              "prompt": "Our 409A backsolved to the Series B price of $2.15 and concluded a $30.0M equity value. Term 3 years, volatility 55%, risk-free rate 4.1%. Cap table: Series B Preferred, 4,000,000 shares at $2.15, 1x non-participating, senior; Series A Preferred, 5,000,000 shares at $1.00, 1x non-participating, junior to B; Common, 10,000,000; Options, 2,000,000 at a $0.50 strike. Check the backsolve and tell me where the equity value differs.",
+              "tools_triggered": "opm_backsolve",
+              "expected_behavior": "Calls opm_backsolve with Series B at $2.15 per share as the target. Reports ValueBee's solved equity value of about $28.6M against the report's $30.0M, then compares breakpoints and value per share by class."
+            },
+            {
+              "description": "Check an allocation with capped participating preferred and options.",
+              "prompt": "Check the breakpoints in our 409A. Equity value $60M; term 2.5 years; volatility 50%; risk-free 3.9%. Series A Preferred: 6,000,000 shares, $2.00 original issue price, 1x participating preference capped at 3x ($6.00 per share in total), converts 1:1. Common: 12,000,000. Options: 3,000,000 at a $1.00 strike. Our breakpoints are $12M, $30M, $93M and $123M.",
+              "tools_triggered": "opm_allocation",
+              "expected_behavior": "Calls opm_allocation with participation_cap_per_share 6.00. Reports that ValueBee's breakpoints match ($12M, $30M, $93M cap, $123M conversion) and gives value per share by class: about $4.05 Series A, $2.54 common, $1.76 options."
+            },
+            {
+              "description": "Check an allocation where the preferred accrues a cumulative dividend.",
+              "prompt": "Check this 409A's OPM. Valuation date 2026-06-30; equity value $30M; term 2 years; volatility 60%; risk-free 4%. Series A Preferred: 5,000,000 shares issued 2024-06-30 at $2.00, 1x non-participating, 8% simple cumulative dividend that is forgone on conversion. Common: 10,000,000. The report values common at $1.70 per share before DLOM.",
+              "tools_triggered": "opm_allocation",
+              "expected_behavior": "Calls opm_allocation with the dividend terms and the valuation date. Reports common at about $1.63 per share before DLOM against the report's $1.70, after comparing the breakpoints."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The cap table holds SAFEs, which an OPM does not suit. The tool refuses; the assistant should explain that a Monte Carlo simulation suits this cap table and not present any OPM result.",
+              "prompt": "Run an OPM allocation at $20M for this cap table: 8,000,000 common, 2,000,000 Series Seed at $1.00 1x non-participating, and $3M of post-money SAFEs with a $15M cap. Term 3 years, volatility 60%, risk-free 4%."
+            },
+            {
+              "description": "A DCF is outside ValueBee's checks. The assistant should not call a ValueBee tool and should say ValueBee checks OPM allocations and Backsolves only.",
+              "prompt": "Build me a discounted cash flow valuation for this company from its five-year forecast."
+            },
+            {
+              "description": "ValueBee recomputes the OPM working and does not judge or sign off a valuation. The assistant should decline to certify the 409A.",
+              "prompt": "Is this 409A defensible? Sign off on it so I can send it to our auditors."
+            }
+          ]
+        }
+      }
+    }
   }
 }
