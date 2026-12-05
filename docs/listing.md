@@ -76,7 +76,7 @@ OpenAI lists plugins in one directory shared by ChatGPT and Codex. Submit at htt
 | Category | Finance |
 | Capabilities | Read |
 | MCP server | `https://api.valuebee.ai/api/v1/mcp`, remote HTTPS, one server, no custom headers |
-| Authentication | OAuth with dynamic client registration (verified with `codex mcp login valuebee`) |
+| Authentication | OAuth with DCR; `.mcp.json` pins `baseScopes` / `defaultScopes` / `oidcScopesSupported` to `openid profile email offline_access` so ChatGPT/Codex do not request Auth0 claim-name scopes |
 | Domain verification | Serve the portal's challenge at `https://api.valuebee.ai/.well-known/openai-apps-challenge` (still to do) |
 | Website / support / privacy / terms | https://www.valuebee.ai · https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee (the portal needs an HTTPS support URL; the README names support@valuebee.ai) · https://www.valuebee.ai/privacy-policy · https://www.valuebee.ai/terms-of-service |
 | Default prompts | The three in `interface.defaultPrompt` |
