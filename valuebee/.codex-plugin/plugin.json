@@ -1,6 +1,6 @@
 {
   "name": "valuebee",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "ValueBee's valuation checks for AI agents. Recompute a 409A's OPM allocation or Backsolve from its inputs and compare ValueBee's full working with your numbers, earliest difference first.",
   "author": {
     "name": "ValueBee Technologies LLC",
