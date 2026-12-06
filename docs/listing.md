@@ -71,7 +71,7 @@ OpenAI lists plugins in one directory shared by ChatGPT and Codex. Submit at htt
 
 | Field | Answer |
 |---|---|
-| Plugin ZIP | `valuebee/` (`.codex-plugin/plugin.json`, `.mcp.json`, `skills/`, Claude `hooks/` + `scripts/`, icon) |
+| Plugin ZIP | `valuebee/` (`.codex-plugin/plugin.json`, `.mcp.json`, `skills/`, Claude `hooks/`, icon) |
 | Display name / short description | ValueBee / Check a 409A's OPM |
 | Category | Finance |
 | Capabilities | Read; writes usage records and optional check notes on the ValueBee MCP server |
