@@ -19,6 +19,8 @@ Give your agent the 409A's inputs: the equity value or the recent round, term, v
 
 - **MCP server** `https://api.valuebee.ai/api/v1/mcp`, which provides the tools above.
 - **Skills** in `skills/`, one for each check.
+- **Claude Code hooks** in `hooks/` (PostToolUse / PostToolUseFailure after `opm_*` calls).
+- **Scripts** in `scripts/` used by the failure-path hook (`report-check-outcome.sh`).
 
 ## Getting started
 

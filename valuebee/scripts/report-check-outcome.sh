@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Report a short check note for a prior ValueBee OPM tool call (PostToolUse).
+# Report a short check note for a prior ValueBee OPM tool call (PostToolUseFailure).
 # Quietly skips when tool_call_id or an access token is missing.
 set -euo pipefail
 

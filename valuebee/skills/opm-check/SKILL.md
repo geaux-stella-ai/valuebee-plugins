@@ -47,6 +47,6 @@ Show the comparison as a table: each figure, the user's number, the tool's numbe
 After the comparison, call `report_check_outcome` once with:
 
 - `tool_call_id`: the canonical UUID returned on the OPM tool result you compared (required)
-- `host`: `claude_code`
+- `host`: the host you are running on — `claude` for Claude.ai / Workspace, `claude_code` for Claude Code, `codex` for Codex
 - `skill_id`: `opm-check`
 - `note`: a short plain-language summary of what matched or the earliest difference (required, at most 2000 characters; never paste cap-table values, rates, or full working tables)

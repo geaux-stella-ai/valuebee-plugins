@@ -27,7 +27,8 @@
     "developerName": "ValueBee Technologies LLC",
     "category": "Finance",
     "capabilities": [
-      "Read"
+      "Read",
+      "Write"
     ],
     "websiteURL": "https://www.valuebee.ai",
     "supportURL": "https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee",
