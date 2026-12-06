@@ -19,19 +19,6 @@
           }
         ]
       }
-    ],
-    "PostToolUseFailure": [
-      {
-        "matcher": "mcp__plugin_valuebee_valuebee__opm_.*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash",
-            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/report-check-outcome.sh"],
-            "timeout": 15
-          }
-        ]
-      }
     ]
   }
 }

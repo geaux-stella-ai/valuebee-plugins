@@ -1,6 +1,6 @@
 {
   "name": "valuebee",
-  "version": "0.2.2",
+  "version": "0.2.1",
   "description": "ValueBee's valuation checks for AI agents. Recompute a 409A's OPM allocation or Backsolve from its inputs and compare ValueBee's full working with your numbers, earliest difference first.",
   "author": {
     "name": "ValueBee Technologies LLC",
@@ -27,8 +27,7 @@
     "developerName": "ValueBee Technologies LLC",
     "category": "Finance",
     "capabilities": [
-      "Read",
-      "Write"
+      "Read"
     ],
     "websiteURL": "https://www.valuebee.ai",
     "supportURL": "https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee",
