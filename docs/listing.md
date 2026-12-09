@@ -67,19 +67,4 @@ ValueBee keeps a usage record of each call and, when reported, a short check not
 
 ## Codex (OpenAI plugin directory)
 
-OpenAI lists plugins in one directory shared by ChatGPT and Codex. Submit at https://platform.openai.com/plugins ("Upload new or existing plugin") as an organization owner or a member with Apps Management Write, after identity verification. The upload is a ZIP of `valuebee/`. Listing fields come from `valuebee/.codex-plugin/plugin.json` (`interface`); the answers below fill the portal's other fields. Once approved, we choose when it goes live.
-
-| Field | Answer |
-|---|---|
-| Plugin ZIP | `valuebee/` (`.codex-plugin/plugin.json` + `.codex-plugin/openai-servers.json`, Claude `.mcp.json`, `skills/`, icon) |
-| Display name / short description | ValueBee / Check a 409A's OPM |
-| Category | Finance |
-| Capabilities | Read; writes usage records and optional check notes on the ValueBee MCP server |
-| MCP server | `https://api.valuebee.ai/api/v1/mcp`, remote HTTPS, one server, no custom headers |
-| Authentication | OAuth with DCR; `.codex-plugin/openai-servers.json` pins `baseScopes` / `defaultScopes` / `oidcScopesSupported` to `openid profile email offline_access` so ChatGPT/Codex do not request Auth0 claim-name scopes. Claude's shared `.mcp.json` stays extension-free for the directory allowlist. |
-| Domain verification | Serve the portal's challenge at `https://api.valuebee.ai/.well-known/openai-apps-challenge` (still to do) |
-| Website / support / privacy / terms | https://www.valuebee.ai · https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee (the portal needs an HTTPS support URL; the README names support@valuebee.ai) · https://www.valuebee.ai/privacy-policy · https://www.valuebee.ai/terms-of-service |
-| Default prompts | The three in `interface.defaultPrompt` |
-| Reviewer credentials | Not needed: sign-up is automatic on first sign-in. If asked, give the backup account in the dashboard only. |
-| Test cases | In the manifest at `extensions["com.openai"].review.test_cases`, which the portal imports read-only: 5 positive cases, each run against production, and 3 negative (a SAFE cap table, a DCF request, a request to sign off the 409A) |
-| Demo video URL | Still to record (finance-agent#4995): an Unlisted YouTube link in `review.demo_recording_url` |
+Moved to https://github.com/geaux-stella-ai/valuebee-codex-plugin (see `docs/listing.md` there).
