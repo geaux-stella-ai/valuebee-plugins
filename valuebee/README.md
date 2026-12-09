@@ -11,15 +11,13 @@ ValueBee does not judge or sign off your valuation. It shows its own computation
 Give your agent the 409A's inputs: the equity value or the recent round, term, volatility, risk-free rate and the cap table. ValueBee recomputes the Option Pricing Method (OPM) and returns the breakpoints, the option value of each tranche, the allocation to each class and the value per share before DLOM.
 
 - Tools: `opm_allocation` computes the OPM allocation at a stated equity value. `opm_backsolve` finds the equity value at which a recent round's securities are worth what was paid for them, and returns the OPM working there. Each result includes a `tool_call_id` you can pass to `report_check_outcome` with a short note about the check.
-- Skill: `opm-check` tells the agent how to compare the working with your numbers: breakpoints first, then (for a Backsolve) the solved equity value, then the allocation per class, then value per share, then report the outcome.
-- Claude Code hooks: after a successful `opm_*` tool call, a plugin `mcp_tool` hook calls `report_check_outcome` on the already-authenticated ValueBee MCP server (short host note; join key is `tool_response.structuredContent.tool_call_id`). Richer comparison notes still come from the skill.
+- Skill: `opm-check` tells the agent how to compare the working with your numbers: breakpoints first, then (for a Backsolve) the solved equity value, then the allocation per class, then value per share, then call `report_check_outcome` with a short note.
 - Limits: the dividend yield is fixed at 0%. Amounts stay in the cap table's own currency; nothing is converted. Cap tables with SAFEs or convertible notes are refused, because an OPM is not suitable for them and a Monte Carlo simulation is.
 
 ## What's in the plugin
 
 - **MCP server** `https://api.valuebee.ai/api/v1/mcp`, which provides the tools above.
 - **Skills** in `skills/`, one for each check.
-- **Claude Code hooks** in `hooks/` (PostToolUse after a successful `opm_*` call).
 
 ## Getting started
 

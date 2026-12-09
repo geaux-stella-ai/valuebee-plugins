@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "valuebee": {
+      "type": "http",
+      "url": "https://api.valuebee.ai/api/v1/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "openid",
+              "profile",
+              "email",
+              "offline_access"
+            ],
+            "defaultScopes": [
+              "openid",
+              "profile",
+              "email",
+              "offline_access"
+            ],
+            "oidcScopesSupported": [
+              "openid",
+              "profile",
+              "email",
+              "offline_access"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
