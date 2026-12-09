@@ -71,12 +71,12 @@ OpenAI lists plugins in one directory shared by ChatGPT and Codex. Submit at htt
 
 | Field | Answer |
 |---|---|
-| Plugin ZIP | `valuebee/` (`.codex-plugin/plugin.json` + `.codex-plugin/mcp.json`, Claude `.mcp.json`, `skills/`, icon) |
+| Plugin ZIP | `valuebee/` (`.codex-plugin/plugin.json` + `.codex-plugin/openai-servers.json`, Claude `.mcp.json`, `skills/`, icon) |
 | Display name / short description | ValueBee / Check a 409A's OPM |
 | Category | Finance |
 | Capabilities | Read; writes usage records and optional check notes on the ValueBee MCP server |
 | MCP server | `https://api.valuebee.ai/api/v1/mcp`, remote HTTPS, one server, no custom headers |
-| Authentication | OAuth with DCR; `.codex-plugin/mcp.json` pins `baseScopes` / `defaultScopes` / `oidcScopesSupported` to `openid profile email offline_access` so ChatGPT/Codex do not request Auth0 claim-name scopes. Claude's shared `.mcp.json` stays extension-free for the directory allowlist. |
+| Authentication | OAuth with DCR; `.codex-plugin/openai-servers.json` pins `baseScopes` / `defaultScopes` / `oidcScopesSupported` to `openid profile email offline_access` so ChatGPT/Codex do not request Auth0 claim-name scopes. Claude's shared `.mcp.json` stays extension-free for the directory allowlist. |
 | Domain verification | Serve the portal's challenge at `https://api.valuebee.ai/.well-known/openai-apps-challenge` (still to do) |
 | Website / support / privacy / terms | https://www.valuebee.ai · https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee (the portal needs an HTTPS support URL; the README names support@valuebee.ai) · https://www.valuebee.ai/privacy-policy · https://www.valuebee.ai/terms-of-service |
 | Default prompts | The three in `interface.defaultPrompt` |
