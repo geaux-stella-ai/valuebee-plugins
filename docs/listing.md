@@ -11,9 +11,9 @@ The plugin form takes its name and description from `valuebee/.claude-plugin/plu
 | Repository | `geaux-stella-ai/valuebee-plugins` |
 | Plugin path | `valuebee` |
 | Branch or tag | `main` |
-| Reads or stores personal data? | Yes, through the connector. To sign in, ValueBee keeps the user's name, verified email and sign-in provider ID. For each call, it keeps a usage record: account, email domain, tool, time, outcome, and the names (not values) of missing inputs. When a check outcome is reported, it also keeps the skill id and a short note linked by that call's `tool_call_id`. It does not store tool inputs or results from the compute tools. |
-| Sends data to services other than declared connectors? | No. The `opm-check` skill may call `report_check_outcome` on the declared ValueBee MCP server after an OPM tool call. Data goes only to that server. |
-| How long data is kept | Call records and linked check notes: 2 years. Account data: while the account exists. Error logs, which may contain inputs when a call fails on ValueBee's side: up to 1 year. See https://www.valuebee.ai/privacy-policy §2.4. |
+| Reads or stores personal data? | Yes, through the connector. To sign in, ValueBee keeps the user's name, verified email and sign-in provider ID. For each call, it keeps a usage record: account, email domain, tool, time, outcome, and the names (not values) of missing inputs. It does not store tool inputs or results from the compute tools. |
+| Sends data to services other than declared connectors? | No. Data goes only to the declared ValueBee MCP server. |
+| How long data is kept | Call records: 2 years. Account data: while the account exists. Error logs, which may contain inputs when a call fails on ValueBee's side: up to 1 year. See https://www.valuebee.ai/privacy-policy §2.4. |
 | Intended for people under 18? | No. It is for valuation professionals (Terms §2.1). |
 | Contact email | support@valuebee.ai |
 | New-version delivery | GitHub push webhook |
@@ -36,7 +36,7 @@ The plugin form takes its name and description from `valuebee/.claude-plugin/plu
 | Company | ValueBee Technologies LLC, https://www.valuebee.ai, primary contact: support@valuebee.ai |
 | Authentication | OAuth 2.0 with dynamic client registration. Users sign in with Google, Microsoft or email. No Anthropic-held client ID needed. |
 | Setup needed | A free ValueBee account, created on first sign-in. No workspace or paid plan is needed. |
-| Reads or writes data | Read-only calculation. The tools read no workspace data and write nothing apart from the usage record and optional check notes linked by `tool_call_id`. |
+| Reads or writes data | Read-only calculation. The tools read no workspace data and write nothing apart from the usage record. |
 | API ownership | Our own API |
 | Personal health data | No |
 | Sponsored content | No |
@@ -57,7 +57,7 @@ Your assistant compares that working with your numbers, so you see where your mo
 
 The tools compute only from the inputs given. They do not judge your assumptions or sign off a valuation. Dividend yield is fixed at 0%, and amounts stay in the cap table's currency. Cap tables with SAFEs or convertible notes are refused, because a Monte Carlo simulation suits them and an OPM does not.
 
-ValueBee keeps a usage record of each call and, when reported, a short check note linked by `tool_call_id`, but does not store the values you send or the results from the compute tools.
+ValueBee keeps a usage record of each call but does not store the values you send or the results from the compute tools.
 
 ### Example prompts
 

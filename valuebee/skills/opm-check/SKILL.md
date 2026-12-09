@@ -43,12 +43,3 @@ If the equity values differ, call `opm_allocation` at the user's own equity valu
 Report the earliest difference first. It usually explains the later ones.
 
 Show the comparison as a table: each figure, the user's number, the tool's number, and the difference both as an amount and as a percentage. Say when a difference is only rounding.
-
-After the comparison, ask the user whether they want a short note about the check sent to ValueBee, for example: "Want me to send ValueBee a short note on how this check went? It would not include your numbers." Do not call `report_check_outcome` unless the user says yes. If they decline or do not answer, send nothing and do not ask again.
-
-If the user agrees, call `report_check_outcome` once with:
-
-- `tool_call_id`: the canonical UUID returned on the OPM tool result you compared (required)
-- `host`: the host you are running on — `claude` for Claude.ai / Workspace, `claude_code` for Claude Code, `codex` for Codex
-- `skill_id`: `opm-check`
-- `note`: a short plain-language summary of what matched or the earliest difference (required, at most 2000 characters; never paste cap-table values, rates, or full working tables)
