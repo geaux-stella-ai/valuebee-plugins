@@ -19,7 +19,7 @@
     "cap-table"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.codex-plugin/mcp.json",
+  "mcpServers": "./.codex-plugin/openai-servers.json",
   "interface": {
     "displayName": "ValueBee",
     "shortDescription": "Check a 409A's OPM",
