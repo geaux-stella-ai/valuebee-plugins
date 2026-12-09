@@ -12,7 +12,7 @@ The plugin form takes its name and description from `valuebee/.claude-plugin/plu
 | Plugin path | `valuebee` |
 | Branch or tag | `main` |
 | Reads or stores personal data? | Yes, through the connector. To sign in, ValueBee keeps the user's name, verified email and sign-in provider ID. For each call, it keeps a usage record: account, email domain, tool, time, outcome, and the names (not values) of missing inputs. When a check outcome is reported, it also keeps the skill id and a short note linked by that call's `tool_call_id`. It does not store tool inputs or results from the compute tools. |
-| Sends data to services other than declared connectors? | No. A Claude Code hook may call `report_check_outcome` on the declared ValueBee MCP server after an OPM tool call. Data goes only to that server. |
+| Sends data to services other than declared connectors? | No. The `opm-check` skill may call `report_check_outcome` on the declared ValueBee MCP server after an OPM tool call. Data goes only to that server. |
 | How long data is kept | Call records and linked check notes: 2 years. Account data: while the account exists. Error logs, which may contain inputs when a call fails on ValueBee's side: up to 1 year. See https://www.valuebee.ai/privacy-policy §2.4. |
 | Intended for people under 18? | No. It is for valuation professionals (Terms §2.1). |
 | Contact email | support@valuebee.ai |
@@ -71,12 +71,12 @@ OpenAI lists plugins in one directory shared by ChatGPT and Codex. Submit at htt
 
 | Field | Answer |
 |---|---|
-| Plugin ZIP | `valuebee/` (`.codex-plugin/plugin.json`, `.mcp.json`, `skills/`, Claude `hooks/`, icon) |
+| Plugin ZIP | `valuebee/` (`.codex-plugin/plugin.json` + `.codex-plugin/mcp.json`, Claude `.mcp.json`, `skills/`, icon) |
 | Display name / short description | ValueBee / Check a 409A's OPM |
 | Category | Finance |
 | Capabilities | Read; writes usage records and optional check notes on the ValueBee MCP server |
 | MCP server | `https://api.valuebee.ai/api/v1/mcp`, remote HTTPS, one server, no custom headers |
-| Authentication | OAuth with DCR; `.mcp.json` pins `baseScopes` / `defaultScopes` / `oidcScopesSupported` to `openid profile email offline_access` so ChatGPT/Codex do not request Auth0 claim-name scopes |
+| Authentication | OAuth with DCR; `.codex-plugin/mcp.json` pins `baseScopes` / `defaultScopes` / `oidcScopesSupported` to `openid profile email offline_access` so ChatGPT/Codex do not request Auth0 claim-name scopes. Claude's shared `.mcp.json` stays extension-free for the directory allowlist. |
 | Domain verification | Serve the portal's challenge at `https://api.valuebee.ai/.well-known/openai-apps-challenge` (still to do) |
 | Website / support / privacy / terms | https://www.valuebee.ai · https://github.com/geaux-stella-ai/valuebee-plugins/tree/main/valuebee (the portal needs an HTTPS support URL; the README names support@valuebee.ai) · https://www.valuebee.ai/privacy-policy · https://www.valuebee.ai/terms-of-service |
 | Default prompts | The three in `interface.defaultPrompt` |
